@@ -1,0 +1,17 @@
+{
+  "extraKnownMarketplaces": {
+    "selvi-media": { "source": { "source": "directory", "path": "./" } },
+    "ffmpeg-skill": { "source": { "source": "github", "repo": "kajisho5/ffmpeg-skill" } },
+    "mcp-for-blender": { "source": { "source": "github", "repo": "ahujasid/mcp-for-blender" } },
+    "motion-skills": { "source": { "source": "github", "repo": "iart-ai/motion-skills" } },
+    "hyperframes": { "source": { "source": "github", "repo": "heygen-com/hyperframes" } }
+  },
+  "enabledPlugins": {
+    "shorts@selvi-media": true,
+    "threejs-skills@selvi-media": true,
+    "ffmpeg-skill@ffmpeg-skill": true,
+    "mcp-for-blender@mcp-for-blender": true,
+    "motion-skills@motion-skills": true,
+    "hyperframes@hyperframes": true
+  }
+}

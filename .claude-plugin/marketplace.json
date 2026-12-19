@@ -1,0 +1,17 @@
+{
+  "name": "selvi-media",
+  "owner": { "name": "Selvi" },
+  "plugins": [
+    {
+      "name": "shorts",
+      "source": { "source": "github", "repo": "AgriciDaniel/claude-shorts" },
+      "description": "Long video to Shorts/Reels/TikTok clips with animated captions."
+    },
+    {
+      "name": "threejs-skills",
+      "source": { "source": "github", "repo": "CloudAI-X/threejs-skills" },
+      "strict": false,
+      "description": "Current three.js r186 / React Three Fiber knowledge."
+    }
+  ]
+}
