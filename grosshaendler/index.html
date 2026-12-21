@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsere Großhändler</title>
+<meta name="claude:search" content="Verzeichnis der Großhändler für Elektro-, SHK- und PV-Material im Umkreis von 100 km um Ibbenbüren. Jede Karte zeigt Standort, Entfernung, Anmeldestatus und Links zu Onlineshop, Kundenportal, Registrierung und Website. Eine Entfernungsskala oben zeigt alle Standorte auf einen Blick; Filter nach Branche, Status und Suche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#eceef1);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#d3d5d9,#2c2f34);--acc:#ff4f00;--ok:light-dark(#0a7a46,#4fd18f);--wait:light-dark(#8a5a00,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:500;margin:0 0 8px}
+p.lead{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:18px}
+.nums b{display:block;font-size:34px;font-weight:500;line-height:1}
+.nums span{color:var(--mute);font-size:14px}
+.scale{position:relative;height:150px;border-bottom:2px solid var(--ink);margin:10px 0 34px}
+.tick{position:absolute;bottom:-24px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}.tick:last-of-type{transform:translateX(-100%)}.tick:last-of-type::before{left:100%}
+.tick::before{content:"";position:absolute;left:50%;top:-8px;height:8px;border-left:1px solid var(--ink)}
+.pin{position:absolute;bottom:0;width:12px;margin-left:-6px;border-radius:6px 6px 0 0;background:var(--mute);cursor:pointer;border:0;padding:0}
+.pin.kunde{background:var(--ok)}.pin.angefragt{background:var(--acc)}.pin.anrufen{background:var(--wait)}
+.pin:focus-visible,.pin:hover{outline:2px solid var(--ink)}
+.home{position:absolute;bottom:0;left:0;font-size:13px;font-weight:600;transform:translateY(100%);padding-top:28px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+input,select{font:16px Geist,system-ui,sans-serif;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.c.hl{outline:2px solid var(--acc)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.c h2{font-size:18px;font-weight:600;margin:0;line-height:1.25}
+.km{font-size:14px;color:var(--mute);white-space:nowrap}
+.tag{font-size:13px;color:var(--mute)}
+.st{font-size:13px;font-weight:600}
+.st.kunde{color:var(--ok)}.st.angefragt{color:var(--acc)}.st.anrufen{color:var(--wait)}
+.info{font-size:14px;color:var(--mute)}
+.info span{display:block;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--line);color:var(--ink)}
+.links a.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.foot{margin-top:30px;font-size:14px;color:var(--mute);max-width:80ch}
+</style>
+</head>
+<body>
+<main>
+<h1>Unsere Großhändler</h1>
+<p class="lead">Elektro-, SHK- und PV-Großhandel im Umkreis von 100 km um Ibbenbüren. Anmeldeanfragen für Selvi Haustechnik GmbH gingen am 21.12.2026 per Mail raus; Shops und Portale öffnen sich direkt aus jeder Karte.</p>
+<div class="nums" id="nums"></div>
+<div class="scale" id="scale" aria-label="Entfernung von Ibbenbüren"></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Firma oder Ort suchen" aria-label="Suche">
+<select id="fb" aria-label="Branche"><option value="">Alle Branchen</option><option>Elektro</option><option>SHK</option><option>PV</option></select>
+<select id="fs" aria-label="Status"><option value="">Alle Status</option><option value="kunde">Bestandskunde</option><option value="angefragt">Angefragt</option><option value="anrufen">Telefonisch anfragen</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<p class="foot">Mail-Adressen und Links stammen aus öffentlichen Angaben der Firmen-Websites (Stand Dezember 2026) und wurden nicht einzeln aufgerufen. Wo kein Shop-Link steht, gibt es den Zugang erst nach Kontoeröffnung. Antworten der Großhändler werden hier mit Kundennummer und Ansprechpartner nachgetragen.</p>
+</main>
+<script>
+{
+const D=[{"f": "Cordes & Graefe (GC-Gruppe)", "o": "Osnabrück", "b": "SHK", "a": "Osnabrück", "km": 30, "t": "0541 9500-0", "e": "patrick.luessenheide@gc-gruppe.de", "w": "https://www.gc-gruppe.de", "s": "https://www.gconlineplus.de", "r": null, "st": "kunde", "k": "Kd-Nr. 093786"}, {"f": "EFG Cordes & Graefe", "o": "Osnabrück", "b": "Elektro", "a": "Osnabrück", "km": 30, "t": null, "e": "frank.rottmann@efg-gruppe.de", "w": "https://www.efg-gruppe.de", "s": null, "r": null, "st": "kunde", "k": "Ansprechpartner Frank Rottmann"}, {"f": "Sonepar Deutschland (Region Nord-Ost)", "o": "Osnabrück", "b": "Elektro", "a": "Nordstraße 12, 49086 Osnabrück", "km": 30, "t": "+49 541 50657-0", "e": "osnabrueck@sonepar.de", "w": "https://www.sonepar.de", "s": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop", "r": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop/kunden-registrierung", "st": "angefragt"}, {"f": "Sonepar Deutschland", "o": "Rheine", "b": "Elektro", "a": "Röntgenstraße 43, 48432 Rheine", "km": 25, "t": "+49 5971 80822-0", "e": "nlrheine@sonepar.de", "w": "https://www.sonepar.de", "s": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop", "r": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop/kunden-registrierung", "st": "angefragt"}, {"f": "Sonepar Deutschland", "o": "Bielefeld", "b": "Elektro", "a": "Eckendorfer Straße 39, 33609 Bielefeld", "km": 85, "t": "+49 521 8002-0", "e": "nlbielefeld@sonepar.de", "w": "https://www.sonepar.de", "s": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop", "r": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop/kunden-registrierung", "st": "angefragt"}, {"f": "H. Gautzsch Osnabrück M. Emmerich GmbH & Co. KG", "o": "Osnabrück", "b": "Elektro", "a": "Pagenstecherstraße 14, 49090 Osnabrück", "km": 30, "t": "0541 96203-0", "e": "osnabrueck@gautzsch.de", "w": "https://www.gautzsch.de", "s": "https://www.gautzsch.de/fif", "r": "https://www.gautzsch.de/fif", "st": "angefragt"}, {"f": "H. Gautzsch Münster GmbH & Co. KG", "o": "Münster", "b": "Elektro", "a": "Martin-Luther-King-Weg 11, 48155 Münster", "km": 45, "t": "0251 687-6002", "e": "muenster@gautzsch.de", "w": "https://www.gautzsch.de", "s": "https://www.gautzsch.de/fif", "r": "https://www.gautzsch.de/fif", "st": "angefragt"}, {"f": "Frommeyer + Ziegemeyer Osnabrück F. Kriege GmbH & Co. KG", "o": "Osnabrück", "b": "Elektro", "a": "Am Schürholz 6, 49078 Osnabrück", "km": 30, "t": "0541 58494-0", "e": "osnabrueck@fuz.de", "w": "https://www.gautzsch.de/standorte/fuz-osnabrueck", "s": "https://www.gautzsch.de/fif", "r": "https://www.gautzsch.de/fif", "st": "angefragt"}, {"f": "H. Gautzsch Herford GmbH & Co. KG", "o": "Herford", "b": "Elektro", "a": "Oststraße 45, 32051 Herford", "km": 95, "t": "05221 3803-0", "e": "herford@gautzsch.de", "w": "https://www.gautzsch.de", "s": "https://www.gautzsch.de/fif", "r": "https://www.gautzsch.de/fif", "st": "angefragt"}, {"f": "Hardy Schmitz GmbH", "o": "Rheine", "b": "Elektro", "a": "Am Stadtwalde 12, 48432 Rheine (Abholtheke: Karmannstraße 1)", "km": 25, "t": "+49 5971 999-0", "e": "vertrieb.rheine@hardy-schmitz.de", "w": "https://www.hardy-schmitz.de/", "s": "https://www.hardy-schmitz.de/", "r": "https://www.hardy-schmitz.de/kontakt", "st": "angefragt"}, {"f": "K. Heinz Moelle GmbH & Co. KG (Elektrogroßhandel Moelle)", "o": "Nordhorn", "b": "Elektro+PV", "a": "Enschedestraße 28, 48529 Nordhorn", "km": 60, "t": "+49 5921 8080-0", "e": "moelle@moelle-egh.de", "w": "https://www.elektrogrosshandel-moelle.de/", "s": null, "r": "https://www.elektrogrosshandel-moelle.de/kontakt/schnellkontakt-handwerk/", "st": "angefragt"}, {"f": "Elwateg-Elektrohandel GmbH & Co. KG", "o": "Vechta", "b": "PV", "a": "Am Südfeld 7, 49377 Vechta (lt. Verzeichnis; abweichend auch Bergmannstr. 7 genannt)", "km": 85, "t": "04441 9170-0", "e": null, "w": null, "s": null, "r": null, "st": "anrufen"}, {"f": "SchmitzSolar (Timo Schmitz Int. Handel & Entwicklung / SchmitzVentures GmbH)", "o": "Lingen", "b": "PV", "a": "Darmer Hafenstraße 1, 49808 Lingen", "km": 50, "t": "+49 591 8006866", "e": "hello@schmitzsolar.de", "w": "https://schmitzsolar.de/", "s": null, "r": "https://schmitzsolar.de/kontakt", "st": "angefragt"}, {"f": "Adolf Würth GmbH & Co. KG", "o": "Ibbenbüren", "b": "Elektro+SHK", "a": "Am Aaseebad 1, 49479 Ibbenbüren", "km": 2, "t": "+49 5451 502786-0", "e": "nl.ibbenbueren@wuerth.com", "w": "https://www.wuerth.de/", "s": "https://eshop.wuerth.de/", "r": "https://www.wuerth.de/web/de/awkg/aktionen/willkommen_bei_wuerth.php", "st": "angefragt"}, {"f": "Adolf Würth GmbH & Co. KG", "o": "Osnabrück", "b": "Elektro+SHK", "a": "Hannoversche Straße 25-27, 49084 Osnabrück", "km": 30, "t": "+49 541 90901-0", "e": "nl.osnabrueck@wuerth.com", "w": "https://www.wuerth.de/", "s": "https://eshop.wuerth.de/", "r": "https://www.wuerth.de/web/de/awkg/aktionen/willkommen_bei_wuerth.php", "st": "angefragt"}, {"f": "Hermann Bach GmbH & Co. KG (BACH)", "o": "Gütersloh", "b": "Elektro+SHK", "a": "Wiedenbrücker Straße 16, 33332 Gütersloh", "km": 80, "t": "05241 99406-0", "e": "info@bach-handel.de", "w": "https://www.bach-handel.de/", "s": "https://shop.bach-handel.de/", "r": null, "st": "angefragt"}, {"f": "Elmer GmbH & Co. KG Warendorf", "o": "Osnabrück", "b": "SHK", "a": "An der Blankenburg 43, 49078 Osnabrück", "km": 30, "t": "0541 44048-0", "e": "info@elmer-gruppe.de", "w": "https://www.elmer.de/standorte/elmer-osnabrueck.html", "s": "https://www.elmer-pro.de/", "r": "https://elmer.de/geschaeftspartner/kunde-werden", "st": "angefragt"}, {"f": "Elmer GmbH & Co. KG", "o": "Rheine", "b": "SHK", "a": "Röntgenstraße 37, 48432 Rheine", "km": 25, "t": "05971 995-0", "e": "info@elmer-gruppe.de", "w": "https://www.elmer.de/standorte/elmer-rheine.html", "s": "https://www.elmer-pro.de/", "r": "https://elmer.de/geschaeftspartner/kunde-werden", "st": "angefragt"}, {"f": "Elmer GmbH & Co. KG Warendorf", "o": "Münster", "b": "SHK", "a": "Dornierweg 16, 48155 Münster", "km": 45, "t": "0251 60862-0", "e": "info@elmer-gruppe.de", "w": "https://www.elmer.de/standorte/elmer-muenster.html", "s": "https://www.elmer-pro.de/", "r": "https://elmer.de/geschaeftspartner/kunde-werden", "st": "angefragt"}, {"f": "Mosecker GmbH & Co. KG", "o": "Osnabrück", "b": "SHK", "a": "Pagenstecherstraße 31a, 49090 Osnabrück", "km": 30, "t": "0541 96221-18", "e": "info.osnabrueck@mosecker.de", "w": "https://www.mosecker.de/", "s": "https://online.mosecker.de/online3/login.csp", "r": null, "st": "angefragt"}, {"f": "Mosecker GmbH & Co. KG (Zentrale)", "o": "Münster", "b": "SHK", "a": "Gustav-Stresemann-Weg 52, 48155 Münster", "km": 45, "t": "0251 9786-0", "e": "info.muenster@mosecker.de", "w": "https://www.mosecker.de/", "s": "https://online.mosecker.de/online3/login.csp", "r": null, "st": "angefragt"}, {"f": "Mosecker GmbH & Co. KG", "o": "Rheine", "b": "SHK", "a": "Römerstraße 17, 48429 Rheine", "km": 25, "t": "05971 98529-0", "e": "info@mosecker.de", "w": "https://www.mosecker.de/", "s": "https://online.mosecker.de/online3/login.csp", "r": null, "st": "angefragt"}, {"f": "Mosecker GmbH & Co. KG", "o": "Lingen", "b": "SHK", "a": "Beckstraße 26, Lingen (Ems)", "km": 50, "t": "0591 9750-0", "e": "info.lingen@mosecker.de", "w": "https://www.mosecker.de/", "s": "https://online.mosecker.de/online3/login.csp", "r": null, "st": "angefragt"}, {"f": "Arnold Lammering GmbH", "o": "Rheine", "b": "SHK", "a": "Hafenbahn 1, 48431 Rheine", "km": 25, "t": "+49 5971 91447-0", "e": "sanitaer.rheine@lammering.de", "w": "https://lammering.de/", "s": "https://profiportal.lammering.de/", "r": null, "st": "angefragt"}, {"f": "Arnold Lammering GmbH", "o": "Emsdetten", "b": "SHK", "a": "Märkischer Weg 7, 48282 Emsdetten", "km": 30, "t": "+49 2572 9510185", "e": "sanitaer.emsdetten@lammering.de", "w": "https://lammering.de/", "s": "https://profiportal.lammering.de/", "r": null, "st": "angefragt"}, {"f": "Arnold Lammering GmbH", "o": "Meppen", "b": "SHK", "a": "Am Baggerwerk 1, 49716 Meppen", "km": 70, "t": "+49 5931 404-0", "e": "sanitaer.meppen@lammering.de", "w": "https://lammering.de/", "s": "https://profiportal.lammering.de/", "r": null, "st": "angefragt"}, {"f": "Arnold Lammering GmbH", "o": "Nordhorn", "b": "SHK", "a": "Westfalenstraße 19, 48529 Nordhorn", "km": 60, "t": "+49 5921 8999-21", "e": "sanitaer.nordhorn@lammering.de", "w": "https://lammering.de/", "s": "https://profiportal.lammering.de/", "r": null, "st": "angefragt"}];
+const L={kunde:'Bestandskunde',angefragt:'Angefragt 21.12.',anrufen:'Telefonisch anfragen'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const max=100;
+const cnt=k=>D.filter(x=>x.st===k).length;
+document.getElementById('nums').innerHTML=[[D.length,'Standorte'],[cnt('kunde'),'Bestandskunden'],[cnt('angefragt'),'angefragt'],[cnt('anrufen'),'noch anzurufen']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const sc=document.getElementById('scale');
+const byKm={};
+sc.innerHTML=[0,25,50,75,100].map(k=>`<span class="tick" style="left:${k}%">${k} km</span>`).join('')+
+ D.map((x,i)=>{const k=Math.min(+x.km||0,max);const n=byKm[k]=(byKm[k]||0)+1;return `<button class="pin ${x.st}" data-i="${i}" title="${esc(x.f+' '+x.o+', '+x.km+' km')}" aria-label="${esc(x.f+' '+x.o)}" style="left:${k}%;height:${22*n}px;z-index:${50-n}"></button>`}).join('');
+const card=(x,i)=>`<article class="c" id="c${i}">
+<div class="top"><h2>${esc(x.f)}</h2><span class="km">${esc(x.km)} km</span></div>
+<div class="tag">${esc(x.b)} · ${esc(x.o)}</div>
+<div class="st ${x.st}">${L[x.st]}${x.k?' · '+esc(x.k):''}</div>
+<div class="info"><span>${esc(x.a)}</span>${x.t?`<span>Tel. ${esc(x.t)}</span>`:''}${x.e?`<span>${esc(x.e)}</span>`:''}</div>
+<div class="links">${x.s?`<a class="p" href="${url(x.s)}" target="_blank" rel="noopener">Shop / Portal</a>`:''}${x.r&&x.r!==x.s?`<a href="${url(x.r)}" target="_blank" rel="noopener">Registrierung</a>`:''}${x.w?`<a href="${url(x.w)}" target="_blank" rel="noopener">Website</a>`:''}</div>
+</article>`;
+const q=document.getElementById('q'),fb=document.getElementById('fb'),fs=document.getElementById('fs'),g=document.getElementById('grid');
+const draw=()=>{const t=q.value.toLowerCase();g.innerHTML=D.map((x,i)=>[x,i]).filter(([x])=>(!fb.value||x.b.includes(fb.value))&&(!fs.value||x.st===fs.value)&&(!t||(x.f+' '+x.o).toLowerCase().includes(t))).sort((a,b)=>a[0].km-b[0].km).map(([x,i])=>card(x,i)).join('')};
+[q,fb,fs].forEach(e=>e.addEventListener('input',draw));
+sc.addEventListener('click',e=>{const p=e.target.closest('.pin');if(!p)return;q.value='';fb.value='';fs.value='';draw();const c=document.getElementById('c'+p.dataset.i);document.querySelectorAll('.c.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:'smooth',block:'center'})});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(x=>({Firma:x.f,Standort:x.o,Branche:x.b,km:x.km,Status:L[x.st],Adresse:x.a,Telefon:x.t||'',EMail:x.e||'',Shop:x.s||'',Registrierung:x.r||'',Website:x.w||''}))));
+draw();
+}
+</script>
+</body>
+</html>

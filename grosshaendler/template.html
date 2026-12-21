@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsere Großhändler</title>
+<meta name="claude:search" content="Verzeichnis der Großhändler für Elektro-, SHK- und PV-Material im Umkreis von 100 km um Ibbenbüren. Jede Karte zeigt Standort, Entfernung, Anmeldestatus und Links zu Onlineshop, Kundenportal, Registrierung und Website. Eine Entfernungsskala oben zeigt alle Standorte auf einen Blick; Filter nach Branche, Status und Suche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#eceef1);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#d3d5d9,#2c2f34);--acc:#ff4f00;--ok:light-dark(#0a7a46,#4fd18f);--wait:light-dark(#8a5a00,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:500;margin:0 0 8px}
+p.lead{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:18px}
+.nums b{display:block;font-size:34px;font-weight:500;line-height:1}
+.nums span{color:var(--mute);font-size:14px}
+.scale{position:relative;height:150px;border-bottom:2px solid var(--ink);margin:10px 0 34px}
+.tick{position:absolute;bottom:-24px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}.tick:last-of-type{transform:translateX(-100%)}.tick:last-of-type::before{left:100%}
+.tick::before{content:"";position:absolute;left:50%;top:-8px;height:8px;border-left:1px solid var(--ink)}
+.pin{position:absolute;bottom:0;width:12px;margin-left:-6px;border-radius:6px 6px 0 0;background:var(--mute);cursor:pointer;border:0;padding:0}
+.pin.kunde{background:var(--ok)}.pin.angefragt{background:var(--acc)}.pin.anrufen{background:var(--wait)}
+.pin:focus-visible,.pin:hover{outline:2px solid var(--ink)}
+.home{position:absolute;bottom:0;left:0;font-size:13px;font-weight:600;transform:translateY(100%);padding-top:28px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+input,select{font:16px Geist,system-ui,sans-serif;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.c.hl{outline:2px solid var(--acc)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.c h2{font-size:18px;font-weight:600;margin:0;line-height:1.25}
+.km{font-size:14px;color:var(--mute);white-space:nowrap}
+.tag{font-size:13px;color:var(--mute)}
+.st{font-size:13px;font-weight:600}
+.st.kunde{color:var(--ok)}.st.angefragt{color:var(--acc)}.st.anrufen{color:var(--wait)}
+.info{font-size:14px;color:var(--mute)}
+.info span{display:block;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--line);color:var(--ink)}
+.links a.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.foot{margin-top:30px;font-size:14px;color:var(--mute);max-width:80ch}
+</style>
+</head>
+<body>
+<main>
+<h1>Unsere Großhändler</h1>
+<p class="lead">Elektro-, SHK- und PV-Großhandel im Umkreis von 100 km um Ibbenbüren. Anmeldeanfragen für Selvi Haustechnik GmbH gingen am 21.12.2026 per Mail raus; Shops und Portale öffnen sich direkt aus jeder Karte.</p>
+<div class="nums" id="nums"></div>
+<div class="scale" id="scale" aria-label="Entfernung von Ibbenbüren"></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Firma oder Ort suchen" aria-label="Suche">
+<select id="fb" aria-label="Branche"><option value="">Alle Branchen</option><option>Elektro</option><option>SHK</option><option>PV</option></select>
+<select id="fs" aria-label="Status"><option value="">Alle Status</option><option value="kunde">Bestandskunde</option><option value="angefragt">Angefragt</option><option value="anrufen">Telefonisch anfragen</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<p class="foot">Mail-Adressen und Links stammen aus öffentlichen Angaben der Firmen-Websites (Stand Dezember 2026) und wurden nicht einzeln aufgerufen. Wo kein Shop-Link steht, gibt es den Zugang erst nach Kontoeröffnung. Antworten der Großhändler werden hier mit Kundennummer und Ansprechpartner nachgetragen.</p>
+</main>
+<script>
+{
+const D=__DATA__;
+const L={kunde:'Bestandskunde',angefragt:'Angefragt 21.12.',anrufen:'Telefonisch anfragen'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const max=100;
+const cnt=k=>D.filter(x=>x.st===k).length;
+document.getElementById('nums').innerHTML=[[D.length,'Standorte'],[cnt('kunde'),'Bestandskunden'],[cnt('angefragt'),'angefragt'],[cnt('anrufen'),'noch anzurufen']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const sc=document.getElementById('scale');
+const byKm={};
+sc.innerHTML=[0,25,50,75,100].map(k=>`<span class="tick" style="left:${k}%">${k} km</span>`).join('')+
+ D.map((x,i)=>{const k=Math.min(+x.km||0,max);const n=byKm[k]=(byKm[k]||0)+1;return `<button class="pin ${x.st}" data-i="${i}" title="${esc(x.f+' '+x.o+', '+x.km+' km')}" aria-label="${esc(x.f+' '+x.o)}" style="left:${k}%;height:${22*n}px;z-index:${50-n}"></button>`}).join('');
+const card=(x,i)=>`<article class="c" id="c${i}">
+<div class="top"><h2>${esc(x.f)}</h2><span class="km">${esc(x.km)} km</span></div>
+<div class="tag">${esc(x.b)} · ${esc(x.o)}</div>
+<div class="st ${x.st}">${L[x.st]}${x.k?' · '+esc(x.k):''}</div>
+<div class="info"><span>${esc(x.a)}</span>${x.t?`<span>Tel. ${esc(x.t)}</span>`:''}${x.e?`<span>${esc(x.e)}</span>`:''}</div>
+<div class="links">${x.s?`<a class="p" href="${url(x.s)}" target="_blank" rel="noopener">Shop / Portal</a>`:''}${x.r&&x.r!==x.s?`<a href="${url(x.r)}" target="_blank" rel="noopener">Registrierung</a>`:''}${x.w?`<a href="${url(x.w)}" target="_blank" rel="noopener">Website</a>`:''}</div>
+</article>`;
+const q=document.getElementById('q'),fb=document.getElementById('fb'),fs=document.getElementById('fs'),g=document.getElementById('grid');
+const draw=()=>{const t=q.value.toLowerCase();g.innerHTML=D.map((x,i)=>[x,i]).filter(([x])=>(!fb.value||x.b.includes(fb.value))&&(!fs.value||x.st===fs.value)&&(!t||(x.f+' '+x.o).toLowerCase().includes(t))).sort((a,b)=>a[0].km-b[0].km).map(([x,i])=>card(x,i)).join('')};
+[q,fb,fs].forEach(e=>e.addEventListener('input',draw));
+sc.addEventListener('click',e=>{const p=e.target.closest('.pin');if(!p)return;q.value='';fb.value='';fs.value='';draw();const c=document.getElementById('c'+p.dataset.i);document.querySelectorAll('.c.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:'smooth',block:'center'})});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',D.map(x=>({Firma:x.f,Standort:x.o,Branche:x.b,km:x.km,Status:L[x.st],Adresse:x.a,Telefon:x.t||'',EMail:x.e||'',Shop:x.s||'',Registrierung:x.r||'',Website:x.w||''}))));
+draw();
+}
+</script>
+</body>
+</html>
