@@ -38,7 +38,8 @@
 "w": "https://www.sonepar.de",
 "s": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop",
 "r": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop/kunden-registrierung",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70033/70059/70066 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Sonepar Deutschland",
@@ -51,7 +52,8 @@
 "w": "https://www.sonepar.de",
 "s": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop",
 "r": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop/kunden-registrierung",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70033/70059/70066 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Sonepar Deutschland",
@@ -64,7 +66,8 @@
 "w": "https://www.sonepar.de",
 "s": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop",
 "r": "https://www.sonepar.de/c/services-loesungen/beschaffung-lager/onlineshop/kunden-registrierung",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70033/70059/70066 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "H. Gautzsch Osnabrück M. Emmerich GmbH & Co. KG",
@@ -77,7 +80,8 @@
 "w": "https://www.gautzsch.de",
 "s": "https://www.gautzsch.de/fif",
 "r": "https://www.gautzsch.de/fif",
-"st": "angefragt"
+"st": "angefragt",
+"k": "Gleiche Gruppe wie Frommeyer + Ziegemeyer (Bestandskunde)"
 },
 {
 "f": "H. Gautzsch Münster GmbH & Co. KG",
@@ -90,7 +94,8 @@
 "w": "https://www.gautzsch.de",
 "s": "https://www.gautzsch.de/fif",
 "r": "https://www.gautzsch.de/fif",
-"st": "angefragt"
+"st": "angefragt",
+"k": "Gleiche Gruppe wie Frommeyer + Ziegemeyer (Bestandskunde)"
 },
 {
 "f": "Frommeyer + Ziegemeyer Osnabrück F. Kriege GmbH & Co. KG",
@@ -103,7 +108,8 @@
 "w": "https://www.gautzsch.de/standorte/fuz-osnabrueck",
 "s": "https://www.gautzsch.de/fif",
 "r": "https://www.gautzsch.de/fif",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70144 · Ansprechpartner Achim Heinze · Anfrage 21.12. versehentlich"
 },
 {
 "f": "H. Gautzsch Herford GmbH & Co. KG",
@@ -116,7 +122,8 @@
 "w": "https://www.gautzsch.de",
 "s": "https://www.gautzsch.de/fif",
 "r": "https://www.gautzsch.de/fif",
-"st": "angefragt"
+"st": "angefragt",
+"k": "Gleiche Gruppe wie Frommeyer + Ziegemeyer (Bestandskunde)"
 },
 {
 "f": "Hardy Schmitz GmbH",
@@ -129,7 +136,8 @@
 "w": "https://www.hardy-schmitz.de/",
 "s": "https://www.hardy-schmitz.de/",
 "r": "https://www.hardy-schmitz.de/kontakt",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70114 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "K. Heinz Moelle GmbH & Co. KG (Elektrogroßhandel Moelle)",
@@ -181,7 +189,8 @@
 "w": "https://www.wuerth.de/",
 "s": "https://eshop.wuerth.de/",
 "r": "https://www.wuerth.de/web/de/awkg/aktionen/willkommen_bei_wuerth.php",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70026/70027 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Adolf Würth GmbH & Co. KG",
@@ -194,7 +203,8 @@
 "w": "https://www.wuerth.de/",
 "s": "https://eshop.wuerth.de/",
 "r": "https://www.wuerth.de/web/de/awkg/aktionen/willkommen_bei_wuerth.php",
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70026/70027 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Hermann Bach GmbH & Co. KG (BACH)",
@@ -311,7 +321,8 @@
 "w": "https://lammering.de/",
 "s": "https://profiportal.lammering.de/",
 "r": null,
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70002/70003/70047 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Arnold Lammering GmbH",
@@ -324,7 +335,8 @@
 "w": "https://lammering.de/",
 "s": "https://profiportal.lammering.de/",
 "r": null,
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70002/70003/70047 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Arnold Lammering GmbH",
@@ -337,7 +349,8 @@
 "w": "https://lammering.de/",
 "s": "https://profiportal.lammering.de/",
 "r": null,
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70002/70003/70047 · Anfrage 21.12. versehentlich"
 },
 {
 "f": "Arnold Lammering GmbH",
@@ -350,6 +363,7 @@
 "w": "https://lammering.de/",
 "s": "https://profiportal.lammering.de/",
 "r": null,
-"st": "angefragt"
+"st": "kunde",
+"k": "Lieferant Lexware 70002/70003/70047 · Anfrage 21.12. versehentlich"
 }
 ]
