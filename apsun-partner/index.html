@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Sun · Projektstand Selvi</title>
+<meta name="claude:search" content="Projektstand-Übersicht für einen Auftraggeber: Montagen von Wärmepumpen, PV-AC und PV-DC mit Terminen nach Kalenderwoche, Status je Auftrag und offenen Mängelpunkten je Kunde. Nur zum Ansehen, mit Suche und Gewerk-Filter. Wie ein Baustellen-Statusbericht oder Projektplan.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0f1726);--card:light-dark(#fff,#18233a);--line:light-dark(#e1e6ee,#2a3753);--ink:light-dark(#17203a,#e6ebf5);--muted:light-dark(#64708a,#9aa6bf);--navy:#13294b;--cyan:#00a3d9;--red:light-dark(#c8352b,#ff7b70);--redbg:light-dark(#fdecea,#3a1d1d);--okbg:light-dark(#e6f6ee,#163126);--ok:light-dark(#1d6b47,#7fd6a8);--wp:#e8590c;--ac:#2f7de1;--dc:#c99700}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+header{background:var(--navy);color:#fff;padding:16px 16px 0;border-bottom:3px solid var(--cyan)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:clamp(22px,4vw,32px);line-height:1.1;font-weight:700}
+.sub{color:#b9c6dc;font-size:13px;margin-top:4px}
+nav{display:flex;gap:2px;margin-top:14px;overflow-x:auto}
+nav a{padding:10px 14px;color:#c9d4e6;text-decoration:none;font-weight:600;font-size:14px;border-radius:8px 8px 0 0;white-space:nowrap}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.figs b{display:block;font-size:28px;line-height:1.1;color:var(--cyan)}
+.figs span{font-size:13px;color:var(--muted)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px}
+.gw button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:13px}
+.gw button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.wk{margin:18px 0 6px;font-size:13px;font-weight:700;border-bottom:2px solid var(--cyan);padding-bottom:4px}
+.ag{display:grid;grid-template-columns:150px 44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.ag .d{font-weight:700;white-space:nowrap}
+.w{font-size:13px;color:var(--muted)}
+.pt{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;color:#fff;justify-self:start}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.flag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--redbg);color:var(--red)}
+.flag.g{background:var(--okbg);color:var(--ok)}
+#board{display:grid;grid-template-columns:repeat(7,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:light-dark(#e9eef5,#141e31);border-radius:12px;padding:0 8px 10px}
+.col h3{margin:0 -8px 8px;padding:10px 12px;font-size:13px;border-top:4px solid;border-radius:12px 12px 0 0;display:flex}
+.col h3 span{margin-left:auto;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid;border-radius:10px;padding:9px 10px;margin-bottom:8px}
+.card b{display:block}
+.mg{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.mg.ok{border-left-color:var(--ok)}
+.mg h3{margin:0 0 6px;font-size:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mg h3 small{font-weight:500;color:var(--muted);font-size:13px}
+.mg ul{margin:0;padding:0;list-style:none}
+.mg li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.mg li i{font-style:normal;width:18px;flex:none}
+.mg li.done span{text-decoration:line-through;color:var(--muted)}
+.mg li em{font-style:normal;color:var(--muted);font-size:12px;margin-left:auto}
+.empty,.note{color:var(--muted);padding:12px 0}
+footer{color:var(--muted);font-size:13px;padding:8px 16px 24px}
+@media(max-width:640px){.ag{grid-template-columns:1fr auto}.ag .w2{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Projektstand Selvi Haustechnik</h1>
+  <div class="sub">Montagen für AP Sun · Wärmepumpe, PV-AC, PV-DC · <span id="stand">Stand wird geladen …</span></div>
+  <nav><a href="#termine" data-v="termine">Termine</a><a href="#status" data-v="status">Status</a><a href="#maengel" data-v="maengel">Mängel</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="figs" id="figs"></div>
+  <div class="bar"><input type="search" id="q" placeholder="Kunde, Ort, Anlage suchen …" aria-label="Suchen"><div class="gw" id="gw"></div></div>
+  <p class="note" id="note">Lade Projekte …</p>
+  <section class="view" id="v-termine"></section>
+  <section class="view" id="v-status"><div id="board"></div></section>
+  <section class="view" id="v-maengel"></section>
+</main>
+<footer class="wrap">Nur zum Ansehen. Rückfragen und Änderungen bitte direkt an Selvi Haustechnik.</footer>
+<script>
+{
+const GW={WP:['Wärmepumpe','var(--wp)'],AC:['AC / Elektro','var(--ac)'],DC:['DC / PV-Dach','var(--dc)']};
+const ST=[['offen','Unterlagen / Termin offen','#f08a24'],['geplant','Terminiert','#2f7de1'],['bestaetigt','Kunde bestätigt','#8b5cf6'],['ware','Ware vor Ort','#00a3d9'],['arbeit','In Arbeit','#c99700'],['fertig','Fertig / IBN','#2fa36b'],['rechnung','Abgeschlossen','#1d6b47'],['verschoben','Verschoben','#94a0b4']];
+const SL=Object.fromEntries(ST.map(s=>[s[0],s]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lt=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const fDs=s=>{if(!s)return'';const d=new Date(s+'T12:00');return isNaN(d)?s:d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});};
+const range=j=>j.tage||(j.von?fDs(j.von)+(j.bis&&j.bis!==j.von?' – '+fDs(j.bis):''):'');
+const pt=g=>`<span class="pt" style="background:${(GW[g]||[])[1]||'#999'}">${esc(g)}</span>`;
+const stb=k=>{const s=SL[k]||[k,k,'#999'];return `<span class="st" style="border-color:${s[2]}">${esc(s[1])}</span>`;};
+function kw(s){const d=new Date(s+'T12:00');const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return[t.getUTCFullYear(),Math.ceil(((t-y)/864e5+1)/7)];}
+let P=[],gw='ALLE',q='',view='termine';
+
+function list(){const qq=q.trim().toLowerCase();return P.filter(j=>(gw==='ALLE'||j.gewerk===gw)&&(!qq||[j.kunde,j.ort,j.plz,j.anlage,j.leistung,j.angNr].join(' ').toLowerCase().includes(qq)));}
+function groups(v){const nk=s=>String(s||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,' ').trim();const G=new Map();
+  v.forEach(j=>(j.maengel||[]).forEach(m=>{const k=nk(j.kunde)+'|'+nk(j.ort);if(!G.has(k))G.set(k,{kunde:j.kunde,ort:j.ort,gws:new Set(),termin:[],it:new Map()});const g=G.get(k);g.gws.add(j.gewerk);if(j.mgTermin)g.termin.push(j.mgTermin);
+    const t=nk(m.text);const o=g.it.get(t);if(!o)g.it.set(t,{...m,gws:new Set([j.gewerk])});else{o.gws.add(j.gewerk);o.erledigt=o.erledigt&&m.erledigt;}}));
+  return[...G.values()].map(g=>({...g,its:[...g.it.values()],open:[...g.it.values()].filter(m=>!m.erledigt).length,termin:g.termin.sort()[0]}));}
+
+function render(){const v=list();const t=lt();
+  $('#gw').innerHTML=[['ALLE','Alle'],['WP','WP'],['AC','AC'],['DC','DC']].map(([k,l])=>`<button data-g="${k}" class="${gw===k?'on':''}" aria-pressed="${gw===k}">${l}</button>`).join('');
+  const gs=groups(v);
+  const figs=[[v.filter(j=>j.stage==='arbeit').length,'in Arbeit'],[v.filter(j=>j.von&&j.von>=t&&!['fertig','rechnung'].includes(j.stage)).length,'kommende Termine'],[v.filter(j=>j.stage==='offen').length,'Unterlagen / Termin offen'],[gs.reduce((a,g)=>a+g.open,0),'offene Mängelpunkte']];
+  $('#figs').innerHTML=figs.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  // Termine
+  const dated=v.filter(j=>j.von).sort((a,b)=>a.von.localeCompare(b.von)||(a.gewerk||'').localeCompare(b.gewerk||''));let last='',h='';
+  const up=dated.filter(j=>(j.bis||j.von)>=t),past=dated.filter(j=>(j.bis||j.von)<t).reverse();
+  const row=j=>`<div class="ag"><span class="d">${esc(range(j))}</span>${pt(j.gewerk)}<span class="w2"><b>${esc(j.kunde)}</b>, ${esc(j.ort)}<div class="w">${esc([j.zeit,j.leistung].filter(Boolean).join(' · '))}</div></span>${stb(j.stage)}</div>`;
+  up.forEach(j=>{const[y,w]=kw(j.von);const k=y+'-'+w;if(k!==last){h+=`<div class="wk">KW ${w} · ${y}</div>`;last=k;}h+=row(j);});
+  const nod=v.filter(j=>!j.von&&!['fertig','rechnung'].includes(j.stage));
+  if(nod.length)h+=`<div class="wk">Noch ohne Termin (${nod.length})</div>`+nod.map(row).join('');
+  if(past.length)h+=`<details><summary class="wk" style="cursor:pointer">Vergangene Termine (${past.length})</summary>${past.map(row).join('')}</details>`;
+  $('#v-termine').innerHTML=h||'<p class="empty">Keine Termine.</p>';
+  // Status
+  $('#board').innerHTML=ST.map(([k,l,c])=>{const it=v.filter(j=>j.stage===k).sort((a,b)=>(a.von||'9').localeCompare(b.von||'9'));
+    return `<div class="col"><h3 style="border-color:${c}">${esc(l)}<span>${it.length}</span></h3>${it.map(j=>`<div class="card" style="border-left-color:${(GW[j.gewerk]||[])[1]}"><b>${esc(j.kunde)}</b><div class="w">${esc([j.ort,j.leistung].filter(Boolean).join(' · '))}</div>${range(j)?`<div class="w">${esc(range(j))}</div>`:''}<div style="margin-top:6px">${pt(j.gewerk)}</div></div>`).join('')||'<p class="empty">–</p>'}</div>`;}).join('');
+  // Mängel
+  const ms=gs.sort((a,b)=>b.open-a.open||(a.kunde||'').localeCompare(b.kunde||''));
+  $('#v-maengel').innerHTML=ms.map(g=>`<div class="mg ${g.open?'':'ok'}"><h3>${esc(g.kunde)} <small>${esc(g.ort)}</small>${[...g.gws].map(pt).join('')}${g.open?`<span class="flag">${g.open} offen</span>`:'<span class="flag g">alles erledigt</span>'}${g.termin?`<span class="st">Behebung ${esc(fDs(g.termin))}</span>`:''}</h3>
+    <ul>${g.its.map(m=>`<li class="${m.erledigt?'done':''}"><i>${m.erledigt?'✓':'○'}</i><span>${esc(m.text)}</span><em>${esc([g.gws.size>1?[...m.gws].join('/'):'',m.gemeldet?'gemeldet '+fDs(m.gemeldet):'',m.erledigt&&m.erledigtAm?'erledigt '+fDs(m.erledigtAm):''].filter(Boolean).join(' · '))}</em></li>`).join('')}</ul></div>`).join('')||'<p class="empty">Keine Mängel gemeldet.</p>';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));}
+
+function setView(){const h=location.hash.slice(1);view=['termine','status','maengel'].includes(h)?h:'termine';render();}
+$('#gw').onclick=e=>{const b=e.target.closest('button');if(b){gw=b.dataset.g;render();}};
+$('#q').oninput=e=>{q=e.target.value;render();};
+addEventListener('hashchange',setView);setView();
+addEventListener('claude:export',e=>e.detail.setRows('#v-termine',list().map(j=>({Kunde:j.kunde,Ort:j.ort,Gewerk:j.gewerk,Termin:range(j),Status:(SL[j.stage]||[0,j.stage])[1],Leistung:j.leistung||''}))));
+
+(async()=>{const tm=setTimeout(()=>$('#note').textContent='Die Projekte sind gerade nicht erreichbar. Bitte später neu öffnen.',10000);
+  let db=null;try{db=await claude.use('db');}catch(e){}
+  if(!db){clearTimeout(tm);$('#note').textContent='Bitte mit dem Claude-Konto anmelden, für das diese Seite freigegeben wurde.';return;}
+  db.collection('projekte').onSnapshot(s=>{clearTimeout(tm);$('#note').textContent=s.docs.length?'':'Noch keine Projekte eingetragen.';P=s.docs.map(d=>({id:d.id,...d.data()}));render();},()=>{clearTimeout(tm);$('#note').textContent='Verbindung unterbrochen – bitte Seite neu öffnen.';});
+  db.doc('meta/stand').onSnapshot(s=>{const a=s.exists&&s.data().at;$('#stand').textContent=a?'Stand '+new Date(a).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'';},()=>{});
+})();
+}
+</script>
+</body>
+</html>
