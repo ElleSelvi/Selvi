@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selvi PV-Angebot</title>
+<meta name="claude:search" content="Desktop-App zur Angebotserstellung eines Handwerksbetriebs. Links ein Formular für Kunde, Bearbeiter, Anlagenumfang und Preise, rechts die fertige A4-Angebotsvorschau mit Positionen, Zusammenstellung, Zahlungsbedingungen und AGB. Druckt als PDF; Angebote lassen sich lokal speichern. Ähnlich einem Angebotsmodul einer Handwerkersoftware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#2C3A57;--cyan:#29C5F0;--bg:light-dark(#eef1f5,#141a26);--panel:light-dark(#fff,#1d2536);--ink:light-dark(#1b2333,#e8ecf3);--mute:light-dark(#5b6476,#9aa4b8);--line:light-dark(#d9dee7,#2e3850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 18px;background:var(--navy);color:#fff;app-region:drag}
+.bar h1{font-size:20px;margin:0 auto 0 0;line-height:1.1}.bar h1 small{display:block;font-weight:400;font-size:12px;color:var(--cyan)}
+.bar button,.bar select{app-region:no-drag}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:var(--cyan);color:#0b1a2b;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;padding:18px;align-items:start}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:14px;background:var(--panel);border-radius:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+legend{float:left;grid-column:1/-1;font-weight:700;color:light-dark(var(--navy),var(--cyan));padding:0;margin-bottom:2px}
+label{display:grid;gap:3px;font-size:13px;color:var(--mute)}label.w,.w{grid-column:1/-1}
+label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}label.chk input{width:20px;height:20px}
+input,select,textarea{width:100%;min-height:40px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:light-dark(#fff,#111827);color:var(--ink)}
+textarea{min-height:110px;font-size:14px}
+.hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+.warn{color:#c0392b;font-weight:600}
+.kpis{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.kpis b{display:block;font-size:22px;color:light-dark(var(--navy),#fff)}.kpis div{flex:1 1 110px;padding:8px 10px;border-top:3px solid var(--cyan);background:light-dark(#F3F5F8,#232c40);border-radius:6px;font-size:12px;color:var(--mute)}
+#saved{max-width:220px;background:#fff;color:#000}
+.wrap{overflow-x:auto}
+#install{display:none}
+/* ---- Angebot (Papier) ---- */
+.sheet{width:210mm;margin:0 auto;background:#fff;color:#111;font:9.5pt/1.4 Arial,Helvetica,sans-serif;box-shadow:0 4px 24px #0003;padding:12mm 18mm 10mm 25mm;position:relative}
+.sheet .ph{display:flex;justify-content:space-between;align-items:flex-start;color:#888;font-size:8pt}
+.sheet .ph img{width:62mm}
+.sheet .pf{border-top:.5pt solid #aaa;margin-top:10mm;padding-top:2mm;text-align:center;font-size:7pt;color:#555;line-height:1.5}
+.sheet .wm{display:none}
+.sheet .sp{display:none}
+.sheet table.lay{width:100%;border-collapse:collapse}.sheet table.lay>*>tr>td{padding:0}
+.addr{display:grid;grid-template-columns:1fr 64mm;gap:8mm;margin-top:6mm}
+.addr .from{font-size:7pt;text-decoration:underline;color:#444;margin-bottom:3mm}
+.box{border:.6pt solid #999;padding:3mm 4mm;font-size:9pt}.box h2{margin:0 0 2mm;font-size:15pt;color:#2C3A57}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:.6mm 3mm;margin:0}.box dt{color:#555}.box dd{margin:0;font-weight:600}
+.sheet h3{font-size:11pt;color:#2C3A57;margin:7mm 0 2mm}
+.pos{width:100%;border-collapse:collapse;margin-top:4mm}
+.pos th{background:#2C3A57;color:#fff;font-weight:600;text-align:left;padding:1.5mm 2mm;font-size:8.5pt}
+.pos td{padding:1.6mm 2mm;vertical-align:top;border-bottom:.3pt solid #ddd}
+.pos tr{break-inside:avoid}
+.pos .r{text-align:right;white-space:nowrap}
+.pos .t td{font-weight:700;background:#eef6fb;border-bottom:1pt solid #29C5F0}
+.pos .s td{font-weight:700;border-bottom:.8pt solid #2C3A57}
+.pos .d{font-size:8.3pt;color:#333;margin-top:.8mm;white-space:pre-line}
+.zs{width:100%;border-collapse:collapse;break-inside:avoid}.zs td{padding:1.2mm 2mm;border-bottom:.3pt solid #ddd}.zs .r{text-align:right}.zs .tot td{font-weight:700;font-size:10.5pt;border-top:1pt solid #2C3A57;border-bottom:1.5pt double #2C3A57}
+.sheet ul{margin:1mm 0;padding-left:5mm}.sheet li{margin:.6mm 0}
+.agb{break-before:page;columns:2;column-gap:7mm;font-size:7.6pt;line-height:1.35}.agb h4{margin:2mm 0 .5mm;font-size:8pt;break-after:avoid}.agb p{margin:0 0 .6mm}
+.agbh{column-span:all;font-size:11pt;color:#2C3A57;margin:0 0 3mm}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:16mm;break-inside:avoid}.sig div{border-top:.6pt solid #333;padding-top:1.5mm;font-size:8pt}
+.ki{margin-top:8mm;font-size:7pt;color:#888}
+.miss{background:#ffe9a8;padding:0 2px}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ .bar,form,.noprint{display:none!important}
+ main{display:block;padding:0}
+ .wrap{overflow:visible}
+ .sheet{box-shadow:none;padding:0 18mm 0 25mm;width:auto}
+ .sheet .ph{position:fixed;top:8mm;left:25mm;right:18mm}
+ .sheet .pf{position:fixed;bottom:6mm;left:25mm;right:18mm;margin:0}
+ .sheet .wm{display:block;position:fixed;top:120mm;left:45mm;width:120mm;opacity:.05}
+ .sheet .sp{display:block}
+ .miss{background:none}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <h1 id="apptitle">Selvi PV-Angebot<small>Selvi Haustechnik · Angebotserstellung</small></h1>
+ <select id="saved" aria-label="Gespeicherte Angebote"><option value="">Gespeicherte Angebote …</option></select>
+ <button type="button" class="ghost" id="bNew">Neu</button>
+ <button type="button" class="ghost" id="bSave">Speichern</button>
+ <button type="button" id="bPrint">Als PDF drucken</button>
+ <button type="button" id="install">Als App installieren</button>
+</div>
+<p class="noprint hint" id="msg" style="padding:6px 18px;margin:0" role="status"></p>
+<main>
+<form id="f" autocomplete="off">
+ <fieldset>
+  <legend>Kunde</legend>
+  <label>Anrede<select id="anrede"><option>Herr</option><option>Frau</option><option>Familie</option><option>Firma</option></select></label>
+  <label>Kunden-Nr.<input id="kdnr" inputmode="numeric"></label>
+  <label class="w">Name<input id="name" placeholder="z. B. Engbers"></label>
+  <label class="w">Straße, Nr.<input id="strasse"></label>
+  <label class="w">PLZ Ort<input id="ort" placeholder="49479 Ibbenbüren"></label>
+  <label>Datum<input id="datum" type="date"></label>
+  <label>Angebots-Nr.<input id="agnr" placeholder="AG-26_____ (lt. PDS)"></label>
+ </fieldset>
+ <fieldset>
+  <legend>Bearbeiter</legend>
+  <label class="w">Wer erstellt das Angebot?<select id="bearb">
+   <option value="">– bitte wählen –</option>
+   <option value="Elle Kartal|Betriebsleiter">Elle Kartal, Betriebsleiter</option>
+   <option value="Imke Selvi|Energieberaterin">Imke Selvi, Energieberaterin</option>
+   <option value="Gabi Schrameyer|">Gabi Schrameyer</option>
+   <option value="Svenja Schindler|">Svenja Schindler</option>
+   <option value="M. Ramirez|">M. Ramirez</option>
+   <option value="Baris Selvi|">Baris Selvi</option>
+   <option value="*">Andere Person …</option>
+  </select></label>
+  <label id="lbName" hidden>Name<input id="bName"></label>
+  <label id="lbFkt" hidden>Funktion<input id="bFkt"></label>
+ </fieldset>
+ <div id="cfg" style="display:grid;gap:14px"></div>
+</form>
+<div class="wrap"><div class="sheet" id="doc"></div></div>
+</main>
+<script>
+{
+const MODE='pv';
+const LOGO='data:image/jpeg;base64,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';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const num=(id,d=0)=>{const v=parseFloat(String($(id)?.value??'').replace(',','.'));return isFinite(v)?v:d};
+const r2=n=>Math.round(n*100)/100;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const deDate=s=>{const[y,m,d]=(s||'').split('-');return d?`${d}.${m}.${y}`:''};
+
+/* ---------- Konfiguration je App ---------- */
+const CFG={
+pv:{
+ form:`<fieldset><legend>Anlage</legend>
+  <label>Module Dach (450 Wp)<input id="nDach" type="number" min="0" value="12"></label>
+  <label>Module Carport / Trapez<input id="nTrap" type="number" min="0" value="15"></label>
+  <label class="chk w"><input id="geruest" type="checkbox" checked>Gerüst / Absturzsicherung</label>
+  <label>Wechselrichter<select id="wr"><option>H3-8.0-M</option><option>H3-10.0-M</option><option selected>H3-12.0-M</option><option>H3-15.0-M</option></select></label>
+  <label>Speicher EK12 (11,52 kWh)<select id="sp"><option value="0">ohne</option><option value="1" selected>1 Stück</option><option value="2">2 Stück</option></select></label>
+  <div class="kpis" id="kpi"></div>
+ </fieldset>
+ <fieldset><legend>Preise netto (leer = Richtwert)</legend>
+  <label>01 Dachfläche<input id="p1" inputmode="decimal"></label>
+  <label>02 Carport / Trapez<input id="p2" inputmode="decimal"></label>
+  <label class="w">03 Wechselrichter, Speicher, Inbetriebnahme<input id="p3" inputmode="decimal"></label>
+  <p class="hint">Richtwerte nach Angebot Engbers 11/2026 (12 Dach-Module inkl. Gerüst 3.950 €, 15 Trapez-Module 3.350 €, H3-12 + EK12 5.600 €). Vor dem Versand prüfen.</p>
+ </fieldset>
+ <fieldset><legend>Hinweise zur Ausführung</legend>
+  <label class="w"><textarea id="hinw">Alle Maße und Modulanzahlen nach Aufmaß vor Ort; Abrechnung nach Aufmaß.
+Bei Doppel- und Reihenhäusern 0,5 m Abstand zur Haustrennwand (BauO NRW § 32 Abs. 5).
+Bis zum Einbau eines Smart Meters gilt die Begrenzung der Einspeiseleistung auf 60 % der Modulleistung.
+Die Einspeisevergütung richtet sich nach dem Datum der Inbetriebnahme (Werte lt. Bundesnetzagentur).
+EEG-Novelle 2027: Änderungen bei Vergütung und Netzanschluss möglich, aktueller Stand wird vor Auftrag geprüft.
+PV-Anlage und Speicher werden mit 0 % MwSt. berechnet (§ 12 Abs. 3 UStG).</textarea></label>
+ </fieldset>`,
+ intro:s=>`wir bedanken uns für Ihre Anfrage und unterbreiten Ihnen nachfolgendes Angebot für eine Photovoltaikanlage mit ${s.kwp.toLocaleString('de-DE')} kWp${s.sp?' und Batteriespeicher':''}${s.str?' an Ihrem Haus '+esc(s.str):''}.`,
+ projekt:s=>'PV-Anlage'+(s.str?' / '+s.str:''),
+ calc(){
+  const nD=Math.max(0,Math.round(num('nDach'))),nT=Math.max(0,Math.round(num('nTrap'))),g=$('geruest').checked,wr=$('wr').value,sp=+$('sp').value;
+  const kwp=r2((nD+nT)*0.45);
+  // shortcut: Richtwerte linear aus Engbers 11/2026 (Gerüst 1.550 + 200 €/Modul Dach, 350 + 200 €/Modul Trapez, WR 2.000 + 3.600 je EK12), bei Abweichung Preis eintragen
+  const rw=[nD?(g?1550:0)+200*nD:0, nT?350+200*nT:0, 2000+3600*sp];
+  const pr=[1,2,3].map((k,i)=>String($('p'+k).value).trim()===''?rw[i]:num('p'+k));
+  ['p1','p2','p3'].forEach((k,i)=>$(k).placeholder=eur(rw[i]));
+  const mod=n=>({q:n,me:'Stk',h:'PV-Modul Astronergy ASTRO N7s CHSM48RN(DG)(BLH) 450 Wp',d:'Glas-Glas, Full Black, N-Type, 1762 × 1134 mm, 24,5 kg'});
+  const dc={q:1,me:'psch',h:'DC-Verkabelung und Potentialausgleich',d:'Solarkabel H1Z2Z2-K 6 mm²\nSteckverbinder Stäubli PV-KBT4/6X-UR / PV-KST4/6X-UR (Kabel-Ø 5,5–7,4 mm)\nErdung NYY-J 1×16 mm², Überspannungsschutz Dehn 540250'};
+  const T=[];
+  if(nD)T.push({name:'PV Dachfläche',sum:pr[0],items:[mod(nD),
+   {q:1,me:'psch',h:'Unterkonstruktion Ziegeldach K2 Systems SingleRail',d:'K2 Dachhaken CrossHook (Aluminium), Montageschiene K2 SingleRail 36\nK2 Modulmittel- und Endklemmen schwarz, Holzbauschrauben, Endkappen'},
+   dc,{q:1,me:'psch',h:'Montage der Unterkonstruktion und Module',d:'inkl. Kleinmaterial, Transport und Entsorgung der Verpackung'},
+   ...(g?[{q:1,me:'psch',h:'Gerüst / Absturzsicherung',d:'Stellen, Vorhalten und Abbauen für die Dauer der Montage'}]:[])]});
+  if(nT)T.push({name:'PV Carport / Trapezblech',sum:pr[1],items:[mod(nT),
+   {q:1,me:'psch',h:'Unterkonstruktion Trapezblech K2 MiniRail MK2',d:'Module quer; Dachneigung ab 5°, Trapezblech ab 0,4 mm Stahl, Obergurt ab 22 mm'},
+   dc,{q:1,me:'psch',h:'Montage der Unterkonstruktion und Module'}]});
+  T.push({name:'Wechselrichter, Speicher und Inbetriebnahme',sum:pr[2],items:[
+   {q:1,me:'Stk',h:'Hybrid-Wechselrichter FoxESS '+wr,d:'3-phasig, 2 MPPT, SG Ready, Notstromfunktion'},
+   ...(sp?[{q:sp,me:'Stk',h:'Batteriespeicher FoxESS EK12, 11,52 kWh',d:'Hochvolt, LFP, je Stück 11,52 kWh'}]:[]),
+   {q:1,me:'psch',h:'AC-Anschluss und Inbetriebnahme',d:'Anschluss an die Hausverteilung, Funktionsprüfung'},
+   {q:1,me:'psch',h:'Netzanmeldung nach VDE-AR-N 4105',d:'inkl. Inbetriebsetzungsprotokoll und MaStR-Registrierung'},
+   {q:1,me:'psch',h:'Einrichtung Energiemanagement für dynamischen Stromtarif'},
+   {q:1,me:'psch',h:'Einweisung in die Anlage'},
+   {q:1,me:'Stk',h:'Schaltschrank mit 3 Zählerplätzen + Großem Verteilerfeld + APZ Feld',d:'0,00 €'}]});
+  $('kpi').innerHTML=`<div><b>${nD+nT}</b>Module</div><div><b>${kwp.toLocaleString('de-DE')}</b>kWp</div><div><b>${(sp*11.52).toLocaleString('de-DE')}</b>kWh Speicher</div>`;
+  return {T,vat:0,kwp,sp,vatNote:'0 % MwSt. (§ 12 Abs. 3 UStG)',
+   zahl:['Innerhalb von 7 Tagen netto.','Eine Finanzierung ist über Ihre Hausbank möglich.','Dieses Angebot ist 4 Wochen gültig.']};
+ }
+},
+wp:{
+ form:`<fieldset><legend>Wärmepumpe</legend>
+  <label class="w">Gerät<input id="geraet" value="Samsung EHS Mono HT R290 8 kW"></label>
+  <label class="w">Set / Bestell-Nr.<input id="setnr" value="Set WPLW-Mono HT R290-8-RE-3AI (AE080CXYDGK 3~ 400 V + MIM-E03FN), Bestell-Nr. ReM-HT290-8-3AI"></label>
+  <label class="w">Kenndaten<textarea id="kenn">COP 4,91 (A7/W35) / 3,00 (A7/W55), SCOP 4,85 / 3,55
+Effizienzklasse A+++ / A++, Vorlauf bis 75 °C, Einsatzgrenze bis −25 °C
+Schallleistung 59 dB(A), Nacht-Mode 35 dB(A) in 3 m
+Kältemittel R290 (Propan)
+Förderfähig nach BEG EM (KfW 458)</textarea></label>
+ </fieldset>
+ <fieldset><legend>Titel netto</legend>
+  <label class="w">01 Lieferung Wärmepumpe inkl. Zubehör<input id="w1" inputmode="decimal" value="22290"></label>
+  <label class="w">02 Form- und Verbindungsstücke Heizung / Elektro<input id="w2" inputmode="decimal" value="2850"></label>
+  <label>Facharbeiter h<input id="hFA" type="number" min="0" value="40"></label><label>à €<input id="sFA" inputmode="decimal" value="63"></label>
+  <label>Helfer h<input id="hHE" type="number" min="0" value="40"></label><label>à €<input id="sHE" inputmode="decimal" value="42.5"></label>
+  <label>Elektriker h<input id="hEL" type="number" min="0" value="8"></label><label>à €<input id="sEL" inputmode="decimal" value="65"></label>
+  <label>Helfer Elektro h<input id="hEH" type="number" min="0" value="8"></label><label>à €<input id="sEH" inputmode="decimal" value="42.5"></label>
+  <label class="chk w"><input id="o4" type="checkbox" checked>04 Demontage Bestandswärmeerzeuger</label>
+  <label class="w">Betrag 04<input id="w4" inputmode="decimal" value="450"></label>
+  <label class="chk w"><input id="o5" type="checkbox">05/06 Heizkörpertausch (Material / Lohn)</label>
+  <label>Material 05<input id="w5" inputmode="decimal" value="406.32"></label><label>Lohn 06<input id="w6" inputmode="decimal" value="215"></label>
+  <p class="hint">Vorbelegt mit Angebot Kieslich 11/2026. Preise ohne Quelle nicht erfinden: offene Beträge mit 0 eintragen und melden.</p>
+ </fieldset>
+ <fieldset><legend>Förderung KfW 458 (ohne Gewähr)</legend>
+  <label class="chk w"><input id="fKlima" type="checkbox" checked>Klimageschwindigkeitsbonus (Altheizung wird ersetzt)</label>
+  <label class="w">Einkommensbonus<select id="fEink"><option value="0">kein (Einkommen über 40.000 €)</option><option value="30">30 % (Haushaltseinkommen bis 40.000 €)</option></select></label>
+  <div class="kpis" id="kpi"></div>
+  <p class="hint">Stand 11/2026: Grund 30 %, Klimabonus 16 % bei Antrag bis 31.01.2027 (danach 12 %), max. 70 %, förderfähig max. 28.000 €. Vor jedem Angebot prüfen.</p>
+ </fieldset>
+ <fieldset><legend>Hinweise zur Ausführung</legend>
+  <label class="w"><textarea id="hinw">Die Leistungsgröße wird durch die raumweise Heizlastberechnung nach DIN EN 12831 bestätigt.
+Die Eignung des Bestandsspeichers wird vor Ort geprüft; andernfalls Nachtrag Wärmepumpenspeicher.
+Der Aufstellort wird gemeinsam festgelegt (R290-Schutzbereich, TA Lärm).
+SG-Ready-Kopplung mit der PV-Anlage ist vorgesehen.
+Förderkonditionen KfW 458 Stand 11/2026, ohne Gewähr.
+Für die Förderung muss ein Smart Meter beim Messstellenbetreiber bestellt werden.</textarea></label>
+ </fieldset>`,
+ intro:s=>`wir bedanken uns für Ihre Anfrage und unterbreiten Ihnen nachfolgendes Angebot für den Einbau einer Luft-Wasser-Wärmepumpe ${esc($('geraet').value)}${s.str?' in Ihrem Haus am '+esc(s.str):''}.`,
+ projekt:s=>'Wärmepumpe'+(s.str?' / '+s.str:''),
+ calc(){
+  const L=[['Facharbeiter','FA'],['Helfer','HE'],['Elektriker','EL'],['Helfer Elektro','EH']];
+  const lohn=r2(L.reduce((a,[,k])=>a+num('h'+k)*num('s'+k),0));
+  const T=[
+  {name:'Lieferung Wärmepumpe inkl. Zubehör',sum:num('w1'),items:[
+   {q:1,me:'Stk',h:'Luft-Wasser-Wärmepumpe '+$('geraet').value,d:$('setnr').value+'\n'+$('kenn').value},
+   {q:1,me:'Stk',h:'Überspannungsschutz-Kleinverteiler nach MTF-Samsung-Konzept'},
+   {q:1,me:'Stk',h:'Wandkonsole LUVAQ 1000 × 800 (alternativ Sockel)'},
+   {q:1,me:'Stk',h:'Frostschutzventil Easyflow 791 DN25'},
+   {q:1,me:'Stk',h:'Magnetit-/Schlammabscheider EVENES Maxi DN20',d:'inkl. Dämmschale und Entleerungshahn'},
+   {q:1,me:'psch',h:'Isolier-T-Kugelhähne Typ F/G DN25, Überwurfmuttern'},
+   {q:1,me:'Stk',h:'WS-Nachfülleinheit CA'},
+   {q:1,me:'Stk',h:'Hocheffizienzpumpe COSMO CP-HY 25-75/180'},
+   {q:1,me:'Stk',h:'3-Wege-Umschaltventil 1" (Warmwasser-Vorrang)'},
+   {q:1,me:'Stk',h:'Membranausdehnungsgefäß COSMO MAG 50 l',d:'inkl. TRINNITY Kappenventil'},
+   {q:1,me:'Stk',h:'Kesselgruppe 1" TRINNITY MS 58'},
+   {q:1,me:'Stk',h:'Füllcombi Sanibel ½" und COSMO OHW-FP500 Vollentsalzung'},
+   {q:1,me:'Stk',h:'Speichersicherheitsgruppe EVENES DN20 6 bar'},
+   {q:1,me:'Stk',h:'Pufferspeicher ACF 50 l (Trennspeicher)'},
+   {q:1,me:'Stk',h:'Zählerplatz inkl. Vorbereitung § 14a EnWG'},
+   {q:1,me:'psch',h:'Raumweise Heizlastberechnung nach DIN EN 12831 und hydraulischer Abgleich Verfahren B',d:'inkl. VdZ-Bestätigung'}]},
+  {name:'Form- und Verbindungsstücke Heizung / Elektro',sum:num('w2'),items:[
+   {q:1,me:'psch',h:'Heizung',d:'Rohr, Fittings, Dämmung nach GEG, Kernbohrung, Kondensatablauf'},
+   {q:1,me:'psch',h:'Elektro',d:'NYM-J 5×2,5, LIYCY 2×2×0,75, LS B16 3-polig, RCD, SG-Ready-Leitung zur PV'}]},
+  {name:'Lohn Einbau einer Wärmepumpe',sum:lohn,items:[...L.filter(([,k])=>num('h'+k)>0).map(([n,k])=>({q:num('h'+k),me:'Std',h:n,ep:num('s'+k)})),
+   {q:1,me:'psch',h:'Inbetriebnahme, Einstellung Heizkurve, Einweisung'}]}];
+  if($('o4').checked)T.push({name:'Demontage Bestandswärmeerzeuger',sum:num('w4'),items:[{q:1,me:'psch',h:'Demontage und Entsorgung Altheizung inkl. Abgasleitung',d:'Abmeldung beim Schornsteinfeger, Entsorgungsnachweis für den Klimageschwindigkeitsbonus'}]});
+  if($('o5').checked){T.push({name:'Heizkörpertausch Material',sum:num('w5'),items:[{q:1,me:'psch',h:'Heizkörper nach Heizlastberechnung'}]});T.push({name:'Heizkörpertausch Lohn',sum:num('w6'),items:[{q:1,me:'psch',h:'Montage Heizkörper'}]})}
+  T.push({name:'Anmeldung und Förderservice',sum:0,items:[{q:1,me:'psch',h:'Netzanmeldung inkl. § 14a EnWG'},{q:1,me:'psch',h:'Bestätigung zum Antrag (BzA) und Bestätigung nach Durchführung (BnD) für KfW 458'}]});
+  const net=r2(T.reduce((a,t)=>a+t.sum,0)),brutto=r2(net*1.19);
+  const klima=$('fKlima').checked?($('datum').value<='2027-01-31'?16:12):0;
+  const satz=Math.min(70,30+klima+(+$('fEink').value)),fk=Math.min(brutto,28000),zus=r2(fk*satz/100);
+  $('kpi').innerHTML=`<div><b>${satz} %</b>Fördersatz</div><div><b>${eur(zus)}</b>Zuschuss</div><div><b>${eur(r2(brutto-zus))}</b>Eigenanteil</div>`;
+  return {T,vat:19,vatNote:'',foerd:{satz,zus,eig:r2(brutto-zus)},
+   zahl:['7 Tage netto nach Rechnungsstellung.','Abrechnung nach Aufmaß / Aufwand; Massen sind ca.-Werte.','Fördervorbehalt KfW 458 als aufschiebende Bedingung: Den Antrag stellt der Eigentümer in „Meine KfW“, die Bestätigung zum Antrag (BzA) erhalten Sie von uns.','Finanzierung über den KfW-Ergänzungskredit 358/359 möglich.','Dieses Angebot ist 4 Wochen gültig.']};
+ }
+}}[MODE];
+
+const AGB=[['1. Geltungsbereich','Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen Selvi Haustechnik GmbH (nachfolgend „Unternehmer“ genannt) und seinen Kunden (wie im Angebot genannt) über die Erbringung von Handwerksleistungen. Abweichende Regelungen bedürfen der schriftlichen Zustimmung des Unternehmers.'],
+['2. Vertragsabschluss','(1) Der Vertrag kommt durch die schriftliche oder mündliche Bestätigung des Angebots des Unternehmers oder durch die Annahme des Angebots durch den Kunden zustande.|(2) Der Unternehmer behält sich das Recht vor, Angebote ohne Angabe von Gründen abzulehnen.|(3) Änderungen des Vertrages bedürfen der schriftlichen Vereinbarung.'],
+['3. Leistungsumfang','(1) Der Leistungsumfang ergibt sich aus dem Angebot, der Leistungsbeschreibung sowie den ergänzenden Bestimmungen im Vertrag.|(2) Der Unternehmer ist berechtigt, nachträgliche Änderungen oder Ergänzungen vorzunehmen, wenn dies aus technischen oder gesetzlichen Gründen erforderlich ist, und wenn der Kunde hiermit einverstanden ist.'],
+['4. Preise und Zahlung','(1) Alle Preise verstehen sich zzgl. der jeweils gültigen gesetzlichen Mehrwertsteuer.|(2) Die Zahlung ist nach Rechnungstellung ohne Abzug fällig, es sei denn, es wurde eine andere Vereinbarung getroffen.|(3) Bei Zahlungsverzug des Kunden ist der Unternehmer berechtigt, Verzugszinsen in gesetzlicher Höhe zu berechnen.|(4) Der Kunde kann nur mit unbestrittenen oder rechtskräftig festgestellten Forderungen gegen Forderungen des Unternehmers aufrechnen.'],
+['5. Pflichten des Kunden','(1) Der Kunde ist verpflichtet, dem Unternehmer alle erforderlichen Informationen und Unterlagen zur Verfügung zu stellen, die für die ordnungsgemäße Ausführung der Arbeiten erforderlich sind.|(2) Der Kunde hat für die Bereitstellung eines ungehinderten Zugangs zum Arbeitsort zu sorgen und den Unternehmer über eventuelle Gefahrenquellen zu informieren.|(3) Der Kunde hat die Arbeiten des Unternehmers während der Durchführung zu überwachen und etwaige Mängel oder Störungen unverzüglich anzuzeigen.'],
+['6. Ausführung der Arbeiten','(1) Der Unternehmer wird die Arbeiten nach den allgemein anerkannten Regeln der Technik und unter Berücksichtigung der geltenden gesetzlichen Vorschriften ausführen.|(2) Der Unternehmer hat das Recht, Teilleistungen zu erbringen, wenn dies aus technischen oder organisatorischen Gründen erforderlich ist.'],
+['7. Abnahme der Leistung','(1) Nach Fertigstellung der vereinbarten Leistungen erfolgt die Abnahme durch den Kunden. Der Unternehmer hat den Kunden rechtzeitig zur Abnahme aufzufordern.|(2) Sofern der Kunde die Abnahme ohne nachvollziehbaren Grund verweigert, gilt die Leistung nach Ablauf einer angemessenen Frist als abgenommen.'],
+['8. Mängelansprüche','(1) Der Unternehmer gewährleistet, dass die ausgeführten Arbeiten frei von Mängeln sind.|(2) Mängelansprüche des Kunden müssen unverzüglich nach Entdeckung des Mangels schriftlich angezeigt werden.|(3) Bei berechtigten Mängelrügen hat der Unternehmer das Recht, nach seiner Wahl den Mangel zu beheben oder nachzubessern. Sollte eine Nachbesserung oder Nachlieferung nicht erfolgreich sein, so kann der Kunde den Preis mindern oder vom Vertrag zurücktreten.|(4) Die Gewährleistungsfrist beträgt 2 Jahre ab Abnahme der Leistung, sofern nicht eine längere Frist vereinbart wurde.'],
+['9. Haftung','(1) Der Unternehmer haftet für Schäden, die durch Vorsatz oder grobe Fahrlässigkeit verursacht wurden.|(2) Für leichte Fahrlässigkeit haftet der Unternehmer nur, wenn eine wesentliche Vertragspflicht (Kardinalpflicht) verletzt wurde.|(3) Eine Haftung für Folgeschäden oder entgangenen Gewinn wird ausgeschlossen.'],
+['10. Rücktritt vom Vertrag','(1) Der Unternehmer kann vom Vertrag zurücktreten, wenn der Kunde trotz Fristsetzung und angemessener Nachfristsetzung mit seinen Zahlungen in Verzug gerät.|(2) Der Kunde kann vom Vertrag zurücktreten, wenn der Unternehmer die vereinbarten Leistungen nicht rechtzeitig oder mangelhaft erbringt und eine Nachbesserung fehlgeschlagen ist.'],
+['11. Höhere Gewalt','(1) Der Unternehmer ist nicht verantwortlich für die verspätete oder unterbliebene Ausführung der Arbeiten, wenn dies auf höhere Gewalt oder unvorhersehbare Ereignisse zurückzuführen ist, die außerhalb des Einflussbereiches des Unternehmers liegen.|(2) Dazu gehören unter anderem Streiks, Naturkatastrophen, Krieg, behördliche Anordnungen und ähnliche Ereignisse.'],
+['12. Schlussbestimmungen','(1) Es gilt deutsches Recht.|(2) Gerichtsstand für alle Streitigkeiten aus diesem Vertrag ist der Sitz des Unternehmers, sofern der Kunde Kaufmann ist oder keinen allgemeinen Gerichtsstand im Inland hat.|(3) Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.']];
+
+$('cfg').innerHTML=CFG.form;
+if(!$('datum').value)$('datum').value=today();
+
+const miss=s=>`<span class="miss">${s}</span>`;
+function bearb(){const v=$('bearb').value;$('lbName').hidden=$('lbFkt').hidden=v!=='*';
+ if(!v)return null;const[n,f]=v==='*'?[$('bName').value.trim(),$('bFkt').value.trim()]:v.split('|');return n?{n,f}:null}
+
+function render(){
+ const s={str:$('strasse').value.trim()};
+ const c=CFG.calc();Object.assign(s,c);
+ const b=bearb(),name=$('name').value.trim(),an=$('anrede').value;
+ const kunde=name?(an==='Firma'?name:`${an} ${name}`):'';
+ const gruss=!name?'Sehr geehrte Damen und Herren,':an==='Herr'?`Sehr geehrter Herr ${esc(name)},`:an==='Frau'?`Sehr geehrte Frau ${esc(name)},`:an==='Familie'?`Sehr geehrte Familie ${esc(name)},`:'Sehr geehrte Damen und Herren,';
+ const ag=$('agnr').value.trim()||'AG-26_____ (lt. PDS)',dat=deDate($('datum').value);
+ const bTxt=b?esc(b.n)+(b.f?', '+esc(b.f):''):miss('Bearbeiter wählen');
+ const net=r2(c.T.reduce((a,t)=>a+t.sum,0)),mw=r2(net*c.vat/100),br=r2(net+mw);
+ let rows='';
+ c.T.forEach((t,i)=>{const tn=String(i+1).padStart(2,'0');
+  rows+=`<tr class="t"><td>${tn}</td><td></td><td></td><td>${esc(t.name)}</td><td></td><td></td></tr>`;
+  t.items.forEach((p,j)=>rows+=`<tr><td>${tn}.${String(j+1).padStart(3,'0')}</td><td class="r">${p.q.toLocaleString('de-DE',{minimumFractionDigits:2})}</td><td>${p.me}</td><td><b>${esc(p.h)}</b>${p.d?`<div class="d">${esc(p.d)}</div>`:''}</td><td class="r">${p.ep?eur(p.ep):''}</td><td class="r">${p.ep?eur(r2(p.ep*p.q)):''}</td></tr>`);
+  rows+=`<tr class="s"><td></td><td></td><td></td><td>Summe ${esc(t.name)}</td><td></td><td class="r">${eur(t.sum)}</td></tr>`});
+ const hinw=$('hinw').value.split('\n').filter(x=>x.trim());
+ $('doc').innerHTML=`
+ <img class="wm" src="${LOGO}" alt="">
+ <div class="ph"><span>${esc(ag)} · ${dat}${name?' · '+esc(kunde):''}</span><img src="${LOGO}" alt="Selvi Haustechnik"></div>
+ <table class="lay"><thead><tr><td><div class="sp" style="height:30mm"></div></td></tr></thead>
+ <tfoot><tr><td><div class="sp" style="height:24mm"></div></td></tr></tfoot><tbody><tr><td>
+ <div class="addr"><div><div class="from">Selvi Haustechnik GmbH • Am Barbarastollen 17 • 49479 Ibbenbüren</div>
+  ${kunde?esc(kunde):miss('Kundenname')}<br>${s.str?esc(s.str):miss('Straße')}<br>${$('ort').value.trim()?esc($('ort').value):miss('PLZ Ort')}</div>
+  <div class="box"><h2>Angebot</h2><dl><dt>Nummer:</dt><dd>${esc(ag)}</dd><dt>Datum:</dt><dd>${dat}</dd><dt>Kunden-Nr.:</dt><dd>${esc($('kdnr').value)||miss('—')}</dd><dt>Bearbeiter:</dt><dd>${b?esc(b.n):miss('—')}</dd><dt>Projekt:</dt><dd>${esc(CFG.projekt(s))}</dd></dl></div></div>
+ <p style="margin-top:10mm">${gruss}</p><p>${CFG.intro(s)}</p>
+ <table class="pos"><thead><tr><th>Nr.</th><th class="r">Menge</th><th>ME</th><th>Beschreibung</th><th class="r">EP</th><th class="r">GP</th></tr></thead><tbody>${rows}</tbody></table>
+ <h3>Zusammenstellung</h3>
+ <table class="zs">${c.T.map((t,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${esc(t.name)}</td><td class="r">${eur(t.sum)}</td></tr>`).join('')}
+  <tr><td></td><td><b>Summe netto</b></td><td class="r"><b>${eur(net)}</b></td></tr>
+  <tr><td></td><td>${c.vat} % MwSt.${c.vatNote?' – '+c.vatNote:''}</td><td class="r">${eur(mw)}</td></tr>
+  <tr class="tot"><td></td><td>Summe brutto</td><td class="r">${eur(br)}</td></tr></table>
+ ${c.foerd?`<p style="font-size:8.5pt;margin-top:3mm">Voraussichtliche Förderung KfW 458 (ohne Gewähr): ${c.foerd.satz} % = ${eur(c.foerd.zus)} · Eigenanteil ca. ${eur(c.foerd.eig)}</p>`:''}
+ <h3>Zahlungsbedingungen</h3><ul>${c.zahl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3>Hinweise zur Ausführung</h3><ul>${hinw.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <p style="margin-top:6mm">Wir würden uns freuen, den Auftrag für Sie ausführen zu dürfen. Für Rückfragen stehen wir Ihnen gern zur Verfügung.</p>
+ <p>Mit freundlichen Grüßen<br><b>Selvi Haustechnik GmbH</b><br>${bTxt}</p>
+ <div style="break-inside:avoid"><p style="margin-top:8mm"><b>Auftrag laut Angebot erteilt:</b>${MODE==='wp'?'<br>☐ unter Fördervorbehalt KfW 458 (aufschiebende Bedingung)':''}</p>
+ <div class="sig"><div>Ort, Datum</div><div>Unterschrift ${kunde?esc(kunde):'Kunde'}</div></div></div>
+ <div class="agb"><h3 class="agbh">Allgemeine Geschäftsbedingungen (AGB) für Handwerksleistungen</h3>${AGB.map(([h,t])=>`<h4>${h}</h4>${t.split('|').map(p=>`<p>${p}</p>`).join('')}`).join('')}
+ <p class="ki">✦ KI-unterstützt erstellt · Inhalte von Selvi Haustechnik geprüft</p></div>
+ </td></tr></tbody></table>
+ <div class="pf">Selvi Haustechnik GmbH · Am Barbarastollen 17 · 49479 Ibbenbüren · Tel. 05451/9997350 · info@selvi-haustechnik.de<br>USt-IdNr. DE355400970 · Steuernummer 327/5978/7349 · Amtsgericht Steinfurt<br>Kreissparkasse Steinfurt · IBAN DE45 4035 1060 0074 8828 53 · BIC WELADED1STF</div>`;
+ return {net,br,b,name};
+}
+
+/* Selbsttest: Vorbelegung = Engbers (PV) bzw. Kieslich ohne Heizkörpertausch 05/06 (WP) */
+{const t=render();console.assert(MODE==='pv'?t.net===12900:t.net===30670&&t.br===36497.3,'Referenzsumme stimmt nicht',t)}
+
+/* Speichern (nur auf diesem Rechner) */
+const KEY='selvi-angebote-'+MODE;
+const ids=()=>[...document.querySelectorAll('#f [id]')].filter(e=>/INPUT|SELECT|TEXTAREA/.test(e.tagName));
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const msg=t=>$('msg').textContent=t;
+function list(){const L=load();$('saved').innerHTML='<option value="">Gespeicherte Angebote …</option>'+Object.keys(L).sort().map(k=>`<option>${esc(k)}</option>`).join('')}
+list();
+$('bSave').onclick=()=>{const k=`${$('name').value.trim()||'ohne Namen'} – ${deDate($('datum').value)}`;const L=load();
+ L[k]=Object.fromEntries(ids().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
+ try{localStorage.setItem(KEY,JSON.stringify(L));list();msg('Gespeichert: '+k)}catch{msg('Speichern ist hier nicht möglich.')}};
+$('saved').onchange=e=>{const v=load()[e.target.value];if(!v)return;for(const[i,x]of Object.entries(v)){const el=$(i);if(el)el.type==='checkbox'?el.checked=x:el.value=x}render();msg('Geladen: '+e.target.value);e.target.value=''};
+$('bNew').onclick=()=>{$('f').reset();$('cfg').innerHTML=CFG.form;$('datum').value=today();render();msg('Neues Angebot.')};
+$('f').addEventListener('input',render);$('f').addEventListener('change',render);
+
+/* Desktop-App: Icon, Drucken, Installieren */
+function icon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#2C3A57';g.beginPath();g.roundRect(8,8,240,240,52);g.fill();
+ g.strokeStyle='#29C5F0';g.fillStyle='#29C5F0';g.lineWidth=12;
+ if(MODE==='pv'){g.beginPath();g.arc(186,72,26,0,7);g.fill();
+  g.save();g.translate(40,118);g.transform(1,0,-.35,1,0,0);g.lineWidth=7;g.strokeStyle='#fff';
+  for(let x=0;x<3;x++)for(let y=0;y<2;y++)g.strokeRect(30+x*52,y*46,46,40);g.restore()}
+ else{g.strokeStyle='#fff';g.lineWidth=10;g.strokeRect(48,70,160,120);g.strokeStyle='#29C5F0';g.beginPath();g.arc(112,130,38,0,7);g.stroke();
+  g.lineWidth=8;for(let a=0;a<3;a++){g.beginPath();g.moveTo(112,130);g.lineTo(112+34*Math.cos(a*2.1),130+34*Math.sin(a*2.1));g.stroke()}
+  g.fillStyle='#29C5F0';for(let y=0;y<4;y++)g.fillRect(166,96+y*20,26,8)}
+ return c.toDataURL('image/png')}
+let desk=null;
+(async()=>{try{desk=await window.claude?.use?.('desktop')}catch{}
+ if(desk?.window){desk.app?.dock?.setIcon(icon()).catch(()=>{});return}
+ const st=await desk?.install?.state().catch(()=>null);const b=$('install');
+ if(st==='available'||(st==='installed'&&desk.install.open)){b.style.display='inline-block';b.textContent=st==='installed'?'App öffnen':'Als App installieren';
+  b.onclick=()=>desk.install[st==='installed'?'open':'request']().then(r=>msg(r==='installed'?'App wird installiert – danach im Startmenü / Dock öffnen.':'')).catch(()=>{})}
+})();
+$('bPrint').onclick=async()=>{
+ const t=render();
+ if(!t.b){msg('Bitte zuerst den Bearbeiter wählen.');$('bearb').focus();return}
+ if(!t.name)msg('Hinweis: Kundenname fehlt noch.');
+ const old=document.title;document.title=(MODE==='pv'?'Angebot_PV_':'Angebot_Waermepumpe_')+(t.name||'Kunde').replace(/\W+/g,'_');
+ try{if(desk?.window?.print)await desk.window.print();else msg('PDF-Druck geht in der installierten Desktop-App (oben „Als App installieren“) oder über „Exportieren → PDF“ im Artefakt-Menü.')}
+ catch(e){msg('Drucken nicht möglich: '+e.message)}
+ document.title=old};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
