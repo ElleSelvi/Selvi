@@ -22,7 +22,7 @@ p.lead{color:var(--mute);margin:0 0 22px;max-width:70ch}
 .tick{position:absolute;bottom:-24px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}.tick:last-of-type{transform:translateX(-100%)}.tick:last-of-type::before{left:100%}
 .tick::before{content:"";position:absolute;left:50%;top:-8px;height:8px;border-left:1px solid var(--ink)}
 .pin{position:absolute;bottom:0;width:12px;margin-left:-6px;border-radius:6px 6px 0 0;background:var(--mute);cursor:pointer;border:0;padding:0}
-.pin.kunde{background:var(--ok)}.pin.angefragt{background:var(--acc)}.pin.anrufen{background:var(--wait)}
+.pin.kunde{background:var(--ok)}.pin.angefragt{background:var(--acc)}.pin.anrufen{background:var(--wait)}.pin.antwort{background:var(--ink)}
 .pin:focus-visible,.pin:hover{outline:2px solid var(--ink)}
 .home{position:absolute;bottom:0;left:0;font-size:13px;font-weight:600;transform:translateY(100%);padding-top:28px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
@@ -36,7 +36,7 @@ input{flex:1 1 220px}
 .km{font-size:14px;color:var(--mute);white-space:nowrap}
 .tag{font-size:13px;color:var(--mute)}
 .st{font-size:13px;font-weight:600}
-.st.kunde{color:var(--ok)}.st.angefragt{color:var(--acc)}.st.anrufen{color:var(--wait)}
+.st.kunde{color:var(--ok)}.st.angefragt{color:var(--acc)}.st.anrufen{color:var(--wait)}.st.antwort{color:var(--ink)}
 .info{font-size:14px;color:var(--mute)}
 .info span{display:block;overflow-wrap:anywhere}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
@@ -55,7 +55,7 @@ input{flex:1 1 220px}
 <div class="bar">
 <input id="q" type="search" placeholder="Firma oder Ort suchen" aria-label="Suche">
 <select id="fb" aria-label="Branche"><option value="">Alle Branchen</option><option>Elektro</option><option>SHK</option><option>PV</option></select>
-<select id="fs" aria-label="Status"><option value="">Alle Status</option><option value="kunde">Bestandskunde</option><option value="angefragt">Angefragt</option><option value="anrufen">Telefonisch anfragen</option></select>
+<select id="fs" aria-label="Status"><option value="">Alle Status</option><option value="kunde">Bestandskunde</option><option value="antwort">Antwort da</option><option value="angefragt">Angefragt</option><option value="anrufen">Telefonisch anfragen</option></select>
 </div>
 <div class="grid" id="grid"></div>
 <p class="foot">Mail-Adressen und Links stammen aus öffentlichen Angaben der Firmen-Websites (Stand Dezember 2026) und wurden nicht einzeln aufgerufen. Wo kein Shop-Link steht, gibt es den Zugang erst nach Kontoeröffnung. Antworten der Großhändler werden hier mit Kundennummer und Ansprechpartner nachgetragen.</p>
@@ -63,12 +63,12 @@ input{flex:1 1 220px}
 <script>
 {
 const D=__DATA__;
-const L={kunde:'Bestandskunde',angefragt:'Angefragt 21.12.',anrufen:'Telefonisch anfragen'};
+const L={kunde:'Bestandskunde',antwort:'Antwort da – Rückmeldung nötig',angefragt:'Angefragt 21.12.',anrufen:'Telefonisch anfragen'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^https?:\/\//.test(u||'')?esc(u):'';
 const max=100;
 const cnt=k=>D.filter(x=>x.st===k).length;
-document.getElementById('nums').innerHTML=[[D.length,'Standorte'],[cnt('kunde'),'Bestandskunden'],[cnt('angefragt'),'angefragt'],[cnt('anrufen'),'noch anzurufen']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('nums').innerHTML=[[D.length,'Standorte'],[cnt('kunde'),'Bestandskunden'],[cnt('antwort'),'Antwort da'],[cnt('angefragt'),'angefragt'],[cnt('anrufen'),'noch anzurufen']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 const sc=document.getElementById('scale');
 const byKm={};
 sc.innerHTML=[0,25,50,75,100].map(k=>`<span class="tick" style="left:${k}%">${k} km</span>`).join('')+
